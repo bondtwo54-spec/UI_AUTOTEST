@@ -1,0 +1,55 @@
+# 认证配置文件
+# 存储测试账号、API密钥等敏感信息
+# 注意：此文件不应提交到版本控制，已添加到 .gitignore
+
+# 测试账号配置
+test_accounts:
+  # 正常账号
+  valid_user:
+    phone: "13111000000"
+    password: "123456"
+    nickname: "测试用户"
+    
+# 多环境账号配置
+environments:
+  dev:
+    base_url: "https://dev-api.example.com"
+    username: "dev_user"
+    password: "dev_pass"
+    
+#  test:
+#    base_url: "https://test-api.example.com"
+#    username: "test_user"
+#    password: "test_pass"
+#
+#  staging:
+#    base_url: "https://staging-api.example.com"
+#    username: "staging_user"
+#    password: "staging_pass"
+#
+#  prod:
+#    base_url: "https://api.example.com"
+#    username: ""
+#    password: ""
+
+## Appium 服务器认证（如需要）
+#appium_auth:
+#  username: ""
+#  password: ""
+#  token: ""
+
+## 第三方服务配置
+#services:
+#  # 云测平台配置
+#  browserstack:
+#    username: ""
+#    access_key: ""
+#
+#  saucelabs:
+#    username: ""
+#    access_key: ""
+#
+#  # 钉钉/企业微信通知
+#  notification:
+#    webhook_url: ""
+#    secret: ""

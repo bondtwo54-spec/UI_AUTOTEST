@@ -1,0 +1,83 @@
+# 移动端自动化测试框架配置 - TOML格式
+# 用于更复杂的配置场景
+
+[appium]
+host = "127.0.0.1"
+port = 4724
+path = "/wd/hub"
+server_url = "http://127.0.0.1:4723/wd/hub"
+
+[android]
+platform_name = "Android"
+automation_name = "UiAutomator2"
+device_name = "Android Device"
+udid = ""
+app_package = "com.wgyq.cloudcampus"
+app_activity = "com.mosant.mosantim.module.user.login.LoginActivity"
+app = ""
+no_reset = true
+full_reset = false
+new_command_timeout = 3600
+auto_grant_permissions = true
+unicode_keyboard = true
+reset_keyboard = true
+skip_device_initialization = true
+ensure_webviews_have_pages = true
+native_web_screenshot = true
+connect_hardware_keyboard = true
+
+[ios]
+platform_name = "iOS"
+automation_name = "XCUITest"
+device_name = "iPhone"
+udid = ""
+bundle_id = ""
+app = ""
+no_reset = false
+full_reset = false
+new_command_timeout = 300
+auto_accept_alerts = true
+wda_local_port = 8100
+
+[log]
+level = "INFO"
+format = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+file_enabled = true
+console_enabled = true
+log_dir = "logs"
+max_bytes = 10485760
+backup_count = 5
+
+[report]
+output_dir = "reports"
+title = "移动端自动化测试报告"
+description = ""
+theme = "theme_default"
+language = "zh-CN"
+screenshot_on_failure = true
+video_recording = false
+
+[test]
+implicit_wait = 10
+explicit_wait = 30
+poll_frequency = 0.5
+retry_count = 1
+parallel = false
+max_workers = 2
+
+# 自定义配置
+custom.test_data_path = "test_data"
+custom.screenshot_dir = "reports/screenshots"
+
+# 多设备配置示例
+[[devices]]
+name = "device1"
+platform = "android"
+udid = "0000018f0d98764e"
+app_package = "com.wgyq.cloudcampus"
+
+[[devices]]
+name = "device2"
+platform = "android"
+udid = ""
+app_package = "com.wgyq.cloudcampus"
