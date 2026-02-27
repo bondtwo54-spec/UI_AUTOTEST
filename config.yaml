@@ -1,0 +1,75 @@
+# 移动端自动化测试框架配置
+
+# Appium服务器配置
+appium:
+  host: "127.0.0.1"
+  port: 4723
+  path: "/wd/hub"
+
+# Android设备配置
+android:
+  platform_name: "Android"
+  automation_name: "UiAutomator2"
+  device_name: "9H6LXGW8UWJ7ZDWS"    # 设备名称
+  udid: "9H6LXGW8UWJ7ZDWS"           # 设备ID
+  app_package: "com.wgyq.cloudcampus"    # 云校园App包名
+  app_activity: "com.mosant.mosantim.module.user.login.LoginActivity"  # 登录页Activity
+  app: ""                    # APK路径，空则使用已安装应用
+  no_reset: true             # 是否保留应用数据（true=不重置，保持登录状态）
+  full_reset: false          # 是否完全重置
+  new_command_timeout: 3600  # 命令超时时间（秒）
+  auto_grant_permissions: true
+  unicode_keyboard: true
+  reset_keyboard: true
+  skip_device_initialization: true    # 跳过设备初始化
+  ensure_webviews_have_pages: true    # 确保WebView有页面
+  native_web_screenshot: true         # 原生Web截图
+  connect_hardware_keyboard: true     # 连接硬件键盘
+
+# iOS设备配置
+ios:
+  platform_name: "iOS"
+  automation_name: "XCUITest"
+  device_name: "iPhone"
+  udid: ""                   # 设备UDID
+  bundle_id: "com.example.app"
+  app: ""                   # IPA路径
+  no_reset: false
+  full_reset: false
+  new_command_timeout: 300
+  auto_accept_alerts: true
+  wda_local_port: 8100
+
+# 日志配置
+log:
+  level: "INFO"             # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_enabled: true
+  console_enabled: true
+  log_dir: "logs"
+  max_bytes: 10485760       # 10MB
+  backup_count: 5
+
+# 测试报告配置
+report:
+  output_dir: "reports"
+  title: "移动端自动化测试报告"
+  description: ""
+  theme: "theme_default"
+  language: "zh-CN"
+  screenshot_on_failure: true
+  video_recording: false
+
+# 测试执行配置
+test:
+  implicit_wait: 10         # 隐式等待（秒）
+  explicit_wait: 30         # 显式等待（秒）
+  poll_frequency: 0.5       # 轮询频率（秒）
+  retry_count: 1            # 失败重试次数
+  parallel: false           # 是否并行执行
+  max_workers: 2            # 最大并发数
+
+# 自定义配置
+custom:
+  test_data_path: "test_data"
+  screenshot_dir: "reports/screenshots"

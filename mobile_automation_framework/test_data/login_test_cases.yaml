@@ -1,0 +1,17 @@
+# 登录功能测试用例数据
+# 用于数据驱动测试
+
+test_cases:
+  # ========== 正常流程测试 ==========
+  - id: "LOGIN_001"
+    name: "正常登录-有效手机号和密码"
+    description: "使用正确的手机号和密码登录成功"
+    priority: "P0"
+    tags: ["login", "smoke", "positive"]
+    data:
+      phone: "13111000000"
+      password: "123456"
+    expected:
+      success: true
+      redirect_activity: "com.mosant.mosantim.module.home.MainActivity"
+      message: ""

@@ -1,0 +1,25 @@
+# 移动端自动化测试框架依赖
+
+# Appium Python客户端
+Appium-Python-Client>=2.11.0
+
+# Selenium WebDriver
+selenium>=4.15.0
+
+# 日志颜色输出
+colorlog>=6.7.0
+
+# YAML配置支持
+PyYAML>=6.0.1
+
+# 测试框架
+pytest>=7.4.0
+pytest-html>=4.1.0
+pytest-xdist>=3.3.0
+
+# 报告生成
+Jinja2>=3.1.0
+
+# 工具库
+requests>=2.31.0
+Pillow>=10.0.0
