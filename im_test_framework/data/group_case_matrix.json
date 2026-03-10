@@ -1,0 +1,22 @@
+[
+  {
+    "id": "smoke_login",
+    "tests": "tests/group/test_group_smoke.py",
+    "data_file": "data/case_data/group/smoke_login.json"
+  },
+  {
+    "id": "loss_deliver_observer",
+    "tests": "tests/group/test_group_loss.py::test_group_batch_deliver_with_observer",
+    "data_file": "data/case_data/group/loss_deliver_observer.json"
+  },
+  {
+    "id": "refresh_reconnect_gap",
+    "tests": "tests/group/test_group_refresh_gap.py",
+    "data_file": "data/case_data/group/refresh_reconnect_gap.json"
+  },
+  {
+    "id": "multi_group_loss_sequential",
+    "tests": "tests/group/test_group_multi_group_loss.py",
+    "data_file": "data/case_data/group/multi_group_loss_sequential.json"
+  }
+]
