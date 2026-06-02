@@ -1,0 +1,209 @@
+2026-06-02 12:00:36,941 - mobile_automation - ERROR - 驱动创建失败: Message: The requested resource could not be found, or a request was received using an HTTP method that is not supported by the mapped resource.
+Stacktrace:
+UnknownCommandError: The requested resource could not be found, or a request was received using an HTTP method that is not supported by the mapped resource.
+    at catch404Handler (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\express\middleware.js:144:65)
+    at Layer.handleRequest (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\route.js:117:3)
+    at handle (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\layer.js:152:17)
+    at C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:295:15
+    at param (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:600:14)
+    at param (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:610:14)
+    at processParams (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:664:3)
+    at next (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:291:5)
+    at logger (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\morgan\index.js:144:5)
+    at Layer.handleRequest (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:342:13)
+    at C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:297:9
+    at processParams (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:582:12)
+    at next (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:291:5)
+    at C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\body-parser\lib\read.js:171:5
+    at AsyncResource.runInAsyncScope (node:async_hooks:227:14)
+    at invokeCallback (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\raw-body\index.js:238:16)
+    at done (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\raw-body\index.js:227:7)
+    at IncomingMessage.onEnd (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\raw-body\index.js:287:7)
+2026-06-02 12:01:45,191 - mobile_automation - ERROR - 驱动创建失败: Message: The requested resource could not be found, or a request was received using an HTTP method that is not supported by the mapped resource.
+Stacktrace:
+UnknownCommandError: The requested resource could not be found, or a request was received using an HTTP method that is not supported by the mapped resource.
+    at catch404Handler (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\express\middleware.js:144:65)
+    at Layer.handleRequest (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\route.js:117:3)
+    at handle (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\layer.js:152:17)
+    at C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:295:15
+    at param (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:600:14)
+    at param (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:610:14)
+    at processParams (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:664:3)
+    at next (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:291:5)
+    at logger (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\morgan\index.js:144:5)
+    at Layer.handleRequest (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:342:13)
+    at C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:297:9
+    at processParams (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:582:12)
+    at next (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:291:5)
+    at C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\body-parser\lib\read.js:171:5
+    at AsyncResource.runInAsyncScope (node:async_hooks:227:14)
+    at invokeCallback (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\raw-body\index.js:238:16)
+    at done (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\raw-body\index.js:227:7)
+    at IncomingMessage.onEnd (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\raw-body\index.js:287:7)
+2026-06-02 12:15:38,906 - mobile_automation - ERROR - 驱动创建失败: Message: The requested resource could not be found, or a request was received using an HTTP method that is not supported by the mapped resource.
+Stacktrace:
+UnknownCommandError: The requested resource could not be found, or a request was received using an HTTP method that is not supported by the mapped resource.
+    at catch404Handler (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\express\middleware.js:144:65)
+    at Layer.handleRequest (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\route.js:117:3)
+    at handle (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\layer.js:152:17)
+    at C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:295:15
+    at param (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:600:14)
+    at param (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:610:14)
+    at processParams (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:664:3)
+    at next (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:291:5)
+    at logger (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\morgan\index.js:144:5)
+    at Layer.handleRequest (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:342:13)
+    at C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:297:9
+    at processParams (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:582:12)
+    at next (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:291:5)
+    at C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\body-parser\lib\read.js:171:5
+    at AsyncResource.runInAsyncScope (node:async_hooks:227:14)
+    at invokeCallback (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\raw-body\index.js:238:16)
+    at done (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\raw-body\index.js:227:7)
+    at IncomingMessage.onEnd (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\raw-body\index.js:287:7)
+2026-06-02 12:58:41,783 - mobile_automation - ERROR - 驱动创建失败: Message: The requested resource could not be found, or a request was received using an HTTP method that is not supported by the mapped resource.
+Stacktrace:
+UnknownCommandError: The requested resource could not be found, or a request was received using an HTTP method that is not supported by the mapped resource.
+    at catch404Handler (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\express\middleware.js:144:65)
+    at Layer.handleRequest (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\route.js:117:3)
+    at handle (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\layer.js:152:17)
+    at C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:295:15
+    at param (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:600:14)
+    at param (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:610:14)
+    at processParams (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:664:3)
+    at next (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:291:5)
+    at logger (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\morgan\index.js:144:5)
+    at Layer.handleRequest (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:342:13)
+    at C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:297:9
+    at processParams (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:582:12)
+    at next (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:291:5)
+    at C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\body-parser\lib\read.js:171:5
+    at AsyncResource.runInAsyncScope (node:async_hooks:227:14)
+    at invokeCallback (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\raw-body\index.js:238:16)
+    at done (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\raw-body\index.js:227:7)
+    at IncomingMessage.onEnd (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\raw-body\index.js:287:7)
+2026-06-02 13:32:16,780 - mobile_automation - ERROR - 驱动创建失败: Message: The requested resource could not be found, or a request was received using an HTTP method that is not supported by the mapped resource.
+Stacktrace:
+UnknownCommandError: The requested resource could not be found, or a request was received using an HTTP method that is not supported by the mapped resource.
+    at catch404Handler (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\express\middleware.js:144:65)
+    at Layer.handleRequest (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\route.js:117:3)
+    at handle (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\layer.js:152:17)
+    at C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:295:15
+    at param (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:600:14)
+    at param (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:610:14)
+    at processParams (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:664:3)
+    at next (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:291:5)
+    at logger (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\morgan\index.js:144:5)
+    at Layer.handleRequest (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\lib\layer.js:152:17)
+    at trimPrefix (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:342:13)
+    at C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:297:9
+    at processParams (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:582:12)
+    at next (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\router\index.js:291:5)
+    at C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\body-parser\lib\read.js:171:5
+    at AsyncResource.runInAsyncScope (node:async_hooks:227:14)
+    at invokeCallback (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\raw-body\index.js:238:16)
+    at done (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\raw-body\index.js:227:7)
+    at IncomingMessage.onEnd (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\raw-body\index.js:287:7)
+2026-06-02 13:41:06,573 - mobile_automation - ERROR - 驱动创建失败: Message: Device 9H6LXGW8UWJ7ZDWS was not in the list of connected devices
+Stacktrace:
+UnknownError: Device 9H6LXGW8UWJ7ZDWS was not in the list of connected devices
+    at getResponseForW3CError (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\protocol\errors.js:846:36)
+    at asyncHandler (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\protocol\protocol.js:471:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+The above error is caused by
+Error: Device 9H6LXGW8UWJ7ZDWS was not in the list of connected devices
+    at Object.errorWithException (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\support\build\lib\logging.js:75:57)
+    at AndroidUiautomator2Driver.getDeviceInfoFromCaps (C:\Users\Asus\.appium\node_modules\appium-uiautomator2-driver\node_modules\appium-android-driver\build\lib\commands\device\common.js:79:32)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async AndroidUiautomator2Driver.createSession (C:\Users\Asus\.appium\node_modules\appium-uiautomator2-driver\build\lib\driver.js:276:38)
+    at async AppiumDriver.createSession (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\build\lib\appium.js:274:44)
+    at async runCommandPromise (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\basedriver\driver.js:117:24)
+    at async AppiumDriver.executeCommand (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\basedriver\driver.js:158:15)
+    at async defaultBehavior (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\build\lib\appium.js:582:24)
+    at async AppiumDriver.executeWrappedCommand (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\build\lib\appium.js:694:22)
+    at async AppiumDriver.executeCommand (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\build\lib\appium.js:598:21)
+    at async asyncHandler (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\protocol\protocol.js:394:25)
+2026-06-02 13:42:00,682 - mobile_automation - ERROR - 驱动创建失败: Message: Error executing adbExec. Original error: 'Command ''C:\Users\Asus\AppData\Local\Android\Sdk\platform-tools\adb.exe' -P 5037 -s KZL7R4S4XKI7L7Q4 shell ime enable io.appium.settings/.UnicodeIME' exited with code 255'; Command output: Unknown input method io.appium.settings/.UnicodeIME cannot be enabled for user #0
+
+Stacktrace:
+UnknownError: Error executing adbExec. Original error: 'Command ''C:\Users\Asus\AppData\Local\Android\Sdk\platform-tools\adb.exe' -P 5037 -s KZL7R4S4XKI7L7Q4 shell ime enable io.appium.settings/.UnicodeIME' exited with code 255'; Command output: Unknown input method io.appium.settings/.UnicodeIME cannot be enabled for user #0
+
+    at getResponseForW3CError (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\protocol\errors.js:846:36)
+    at asyncHandler (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\protocol\protocol.js:471:77)
+The above error is caused by
+Error: Error executing adbExec. Original error: 'Command ''C:\Users\Asus\AppData\Local\Android\Sdk\platform-tools\adb.exe' -P 5037 -s KZL7R4S4XKI7L7Q4 shell ime enable io.appium.settings/.UnicodeIME' exited with code 255'; Command output: Unknown input method io.appium.settings/.UnicodeIME cannot be enabled for user #0
+
+    at ChildProcess.<anonymous> (C:\Users\Asus\.appium\node_modules\appium-uiautomator2-driver\node_modules\teen_process\build\lib\exec.js:116:43)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1124:16)
+    at Socket.<anonymous> (node:internal/child_process:481:11)
+    at Socket.emit (node:events:509:28)
+    at Pipe.<anonymous> (node:net:350:12)
+2026-06-02 13:44:59,612 - mobile_automation - ERROR - 驱动创建失败: Message: Error executing adbExec. Original error: 'Command ''C:\Users\Asus\AppData\Local\Android\Sdk\platform-tools\adb.exe' -P 5037 -s KZL7R4S4XKI7L7Q4 shell ime enable io.appium.settings/.UnicodeIME' exited with code 255'; Command output: Unknown input method io.appium.settings/.UnicodeIME cannot be enabled for user #0
+
+Stacktrace:
+UnknownError: Error executing adbExec. Original error: 'Command ''C:\Users\Asus\AppData\Local\Android\Sdk\platform-tools\adb.exe' -P 5037 -s KZL7R4S4XKI7L7Q4 shell ime enable io.appium.settings/.UnicodeIME' exited with code 255'; Command output: Unknown input method io.appium.settings/.UnicodeIME cannot be enabled for user #0
+
+    at getResponseForW3CError (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\protocol\errors.js:846:36)
+    at asyncHandler (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\protocol\protocol.js:471:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+The above error is caused by
+Error: Error executing adbExec. Original error: 'Command ''C:\Users\Asus\AppData\Local\Android\Sdk\platform-tools\adb.exe' -P 5037 -s KZL7R4S4XKI7L7Q4 shell ime enable io.appium.settings/.UnicodeIME' exited with code 255'; Command output: Unknown input method io.appium.settings/.UnicodeIME cannot be enabled for user #0
+
+    at ChildProcess.<anonymous> (C:\Users\Asus\.appium\node_modules\appium-uiautomator2-driver\node_modules\teen_process\build\lib\exec.js:116:43)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1124:16)
+    at Socket.<anonymous> (node:internal/child_process:481:11)
+    at Socket.emit (node:events:509:28)
+    at Pipe.<anonymous> (node:net:350:12)
+2026-06-02 13:57:55,396 - mobile_automation - ERROR - 驱动创建失败: Message: Error executing adbExec. Original error: 'Command ''C:\Users\Asus\AppData\Local\Android\Sdk\platform-tools\adb.exe' -P 5037 -s KZL7R4S4XKI7L7Q4 shell ime enable io.appium.settings/.UnicodeIME' exited with code 255'; Command output: Unknown input method io.appium.settings/.UnicodeIME cannot be enabled for user #0
+
+Stacktrace:
+UnknownError: Error executing adbExec. Original error: 'Command ''C:\Users\Asus\AppData\Local\Android\Sdk\platform-tools\adb.exe' -P 5037 -s KZL7R4S4XKI7L7Q4 shell ime enable io.appium.settings/.UnicodeIME' exited with code 255'; Command output: Unknown input method io.appium.settings/.UnicodeIME cannot be enabled for user #0
+
+    at getResponseForW3CError (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\protocol\errors.js:846:36)
+    at asyncHandler (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\protocol\protocol.js:471:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+The above error is caused by
+Error: Error executing adbExec. Original error: 'Command ''C:\Users\Asus\AppData\Local\Android\Sdk\platform-tools\adb.exe' -P 5037 -s KZL7R4S4XKI7L7Q4 shell ime enable io.appium.settings/.UnicodeIME' exited with code 255'; Command output: Unknown input method io.appium.settings/.UnicodeIME cannot be enabled for user #0
+
+    at ChildProcess.<anonymous> (C:\Users\Asus\.appium\node_modules\appium-uiautomator2-driver\node_modules\teen_process\build\lib\exec.js:116:43)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1124:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:306:5)
+2026-06-02 14:00:03,899 - mobile_automation - ERROR - 驱动创建失败: Message: Error executing adbExec. Original error: 'Command ''C:\Users\Asus\AppData\Local\Android\Sdk\platform-tools\adb.exe' -P 5037 -s KZL7R4S4XKI7L7Q4 shell ime enable io.appium.settings/.UnicodeIME' exited with code 255'; Command output: Unknown input method io.appium.settings/.UnicodeIME cannot be enabled for user #0
+
+Stacktrace:
+UnknownError: Error executing adbExec. Original error: 'Command ''C:\Users\Asus\AppData\Local\Android\Sdk\platform-tools\adb.exe' -P 5037 -s KZL7R4S4XKI7L7Q4 shell ime enable io.appium.settings/.UnicodeIME' exited with code 255'; Command output: Unknown input method io.appium.settings/.UnicodeIME cannot be enabled for user #0
+
+    at getResponseForW3CError (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\protocol\errors.js:846:36)
+    at asyncHandler (C:\Users\Asus\AppData\Roaming\npm\node_modules\appium\node_modules\@appium\base-driver\build\lib\protocol\protocol.js:471:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+The above error is caused by
+Error: Error executing adbExec. Original error: 'Command ''C:\Users\Asus\AppData\Local\Android\Sdk\platform-tools\adb.exe' -P 5037 -s KZL7R4S4XKI7L7Q4 shell ime enable io.appium.settings/.UnicodeIME' exited with code 255'; Command output: Unknown input method io.appium.settings/.UnicodeIME cannot be enabled for user #0
+
+    at ChildProcess.<anonymous> (C:\Users\Asus\.appium\node_modules\appium-uiautomator2-driver\node_modules\teen_process\build\lib\exec.js:116:43)
+    at ChildProcess.emit (node:events:509:28)
+    at maybeClose (node:internal/child_process:1124:16)
+    at Socket.<anonymous> (node:internal/child_process:481:11)
+    at Socket.emit (node:events:509:28)
+    at Pipe.<anonymous> (node:net:350:12)

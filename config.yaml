@@ -4,14 +4,14 @@
 appium:
   host: "127.0.0.1"
   port: 4723
-  path: "/wd/hub"
+  #path: "/wd/hub"
 
 # Android设备配置
 android:
   platform_name: "Android"
   automation_name: "UiAutomator2"
-  device_name: "9H6LXGW8UWJ7ZDWS"    # 设备名称
-  udid: "9H6LXGW8UWJ7ZDWS"           # 设备ID
+  device_name: "KZL7R4S4XKI7L7Q4"    # 设备名称
+  udid: "KZL7R4S4XKI7L7Q4"           # 设备ID
   app_package: "com.wgyq.cloudcampus"    # 云校园App包名
   app_activity: "com.mosant.mosantim.module.user.login.LoginActivity"  # 登录页Activity
   app: ""                    # APK路径，空则使用已安装应用

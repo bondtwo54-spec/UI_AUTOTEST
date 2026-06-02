@@ -15,7 +15,8 @@ class AppiumConfig:
     """Appium服务器配置"""
     host: str = "127.0.0.1"
     port: int = 4723
-    path: str = "/wd/hub"
+    path: str = ""
+   # path: str = "/wd/hub"
     
     @property
     def server_url(self) -> str:
