@@ -489,3 +489,12 @@ class BasePage:
         """设置隐式等待"""
         self.driver.implicitly_wait(seconds)
         return self
+    def is_element_present(self, locator, timeout=3):
+        """检查元素是否存在"""
+        try:
+            WebDriverWait(self.driver, timeout).until(
+                EC.presence_of_element_located(locator)
+            )
+            return True
+        except:
+            return False

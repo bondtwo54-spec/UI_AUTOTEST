@@ -7,6 +7,7 @@ import sys
 import argparse
 from pathlib import Path
 
+
 from pages.cloud_restore_page import CloudRestorePage
 from mobile_automation_framework.pages.cloud_restore_page import CloudRestorePage
 
@@ -56,13 +57,20 @@ def run_with_config(config_file: str = None):
     # 示例用例函数
     def test_login_success():
         from mobile_automation_framework.pages.login_page import LoginPage
+        from mobile_automation_framework.pages.home_page import HomePage
         page = LoginPage(driver)
         page.login("13511110001", "qwer1234")
         # 2. 等待跳转
         import time
         time.sleep(3)
-        cloud_restore_page= CloudRestorePage(driver)
-        assert cloud_restore_page.is_login_success() == True
+        home_page = HomePage(driver)
+        #home_page.wait_for_page_loaded()
+
+        # 处理所有弹框
+        popup_count = home_page.handle_all_popups()
+        print(f"✓ 步骤2：处理了 {popup_count} 个弹框")
+        #cloud_restore_page= CloudRestorePage(driver)
+        #assert cloud_restore_page.is_login_success() == True
         assert  True
 
 

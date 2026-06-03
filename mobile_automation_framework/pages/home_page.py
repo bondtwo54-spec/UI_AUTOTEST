@@ -2,6 +2,8 @@
 首页页面
 封装云校园App主页相关操作
 """
+from selenium.webdriver.common.by import By
+
 from mobile_automation_framework.core.base_page import BasePage, ElementLocator
 
 
@@ -16,6 +18,81 @@ class HomePage(BasePage):
     NAV_DISCOVER = ElementLocator.xpath("//android.widget.TextView[@text='发现']", "发现导航")
     NAV_MESSAGE = ElementLocator.xpath("//android.widget.TextView[@text='消息']", "消息导航")
     NAV_PROFILE = ElementLocator.xpath("//android.widget.TextView[@text='我的']", "我的导航")
+
+    # 各种弹框关闭按钮定位器
+    CLOSE_BUTTONS = [
+        (By.ID, "com.wgyq.cloudcampus:id/icon_close"),  # 你的关闭按钮
+        (By.ID, "com.wgyq.cloudcampus:id/close"),
+        (By.ID, "com.wgyq.cloudcampus:id/iv_close"),
+        (By.ID, "com.wgyq.cloudcampus:id/btn_cancel"),
+        (By.XPATH, "//android.widget.ImageView[@clickable='true']"),
+        (By.XPATH, "//*[@text='关闭' or @text='跳过' or @text='取消' or @text='知道了']"),
+    ]
+
+    def is_popup_present(self):
+        """检查是否有弹框"""
+        for locator in self.CLOSE_BUTTONS:
+            if self.is_element_present(locator, timeout=2):
+                return True
+        return False
+
+    def close_popup(self, max_attempts=3):
+        """
+        关闭当前弹框
+        返回: True 如果成功关闭了弹框
+        """
+        for attempt in range(max_attempts):
+            for locator in self.CLOSE_BUTTONS:
+                try:
+                    if self.is_element_present(locator, timeout=2):
+                        self.click_element(locator, timeout=3)
+                        print(f"✓ 已关闭弹框（使用定位器: {locator}）")
+                        return True
+                except:
+                    continue
+
+            # 尝试使用返回键关闭
+            try:
+                self.back()
+                print("✓ 使用返回键关闭弹框")
+                return True
+            except:
+                pass
+
+            # 尝试点击空白区域
+            try:
+                size = self.driver.get_window_size()
+                self.tap_coordinate(size['width'] // 2, size['height'] // 3)
+                print("✓ 点击空白区域关闭弹框")
+                return True
+            except:
+                pass
+
+        return False
+
+    def handle_all_popups(self, max_popups=5):
+        """
+        处理所有连续弹框
+        返回: 处理的弹框数量
+        """
+        popup_count = 0
+        for _ in range(max_popups):
+            if self.is_popup_present():
+                if self.close_popup():
+                    popup_count += 1
+                    import time
+                    time.sleep(1)  # 等待下一个弹框
+                else:
+                    break
+            else:
+                break
+
+        if popup_count > 0:
+            print(f"✓ 共处理了 {popup_count} 个弹框")
+        else:
+            print("✓ 未检测到弹框")
+
+        return popup_count
 
     def click_close(self) -> 'HomePage':
         """点击关闭按钮"""
@@ -77,3 +154,10 @@ class HomePage(BasePage):
                 continue
 
         return elements_info
+
+    def wait_for_page_loaded(self, timeout=10):
+        """等待我的页面加载完成"""
+        self.find_element(self.AVATAR_IMAGE, timeout)
+        print("✓ 我的页面加载完成")
+        return self
+
