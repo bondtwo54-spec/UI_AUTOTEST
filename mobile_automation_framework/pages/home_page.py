@@ -18,7 +18,8 @@ class HomePage(BasePage):
     NAV_DISCOVER = ElementLocator.xpath("//android.widget.TextView[@text='发现']", "发现导航")
     NAV_MESSAGE = ElementLocator.xpath("//android.widget.TextView[@text='消息']", "消息导航")
     NAV_PROFILE = ElementLocator.xpath("//android.widget.TextView[@text='我的']", "我的导航")
-
+    MY_BUTTON = ElementLocator.id("com.wgyq.cloudcampus:id/lottie_view_mine", "我的按钮")
+    WITHDRAW_BUTTON  = ElementLocator.xpath("//android.widget.TextView[@text =‘提现’]", "提现")
     # 各种弹框关闭按钮定位器
     CLOSE_BUTTONS = [
         (By.ID, "com.wgyq.cloudcampus:id/icon_close"),  # 你的关闭按钮
@@ -160,4 +161,22 @@ class HomePage(BasePage):
         self.find_element(self.AVATAR_IMAGE, timeout)
         print("✓ 我的页面加载完成")
         return self
+
+    def is_on_home_page(self) -> bool:
+        """检查是否在首页/我的页面"""
+        # 检查我的按钮
+        if self.is_element_exist(self.MY_BUTTON, timeout=3):
+            self.logger.info("✓ 找到我的按钮")
+            return True
+
+        # 检查底部导航"我的"标签
+        if self.is_element_exist(self.NAV_PROFILE, timeout=2):
+            self.logger.info("✓ 找到底部导航'我的'标签")
+            return True
+        if self.is_element_exist(self.WITHDRAW_BUTTON, timeout=2):
+            self.logger.info("✓ 找到'提现'标签")
+            return True
+        # 都没找到，返回 False
+        self.logger.warning("未找到我的页面标识元素")
+        return False
 
