@@ -7,6 +7,9 @@ import sys
 import argparse
 from pathlib import Path
 
+from pages.cloud_restore_page import CloudRestorePage
+from mobile_automation_framework.pages.cloud_restore_page import CloudRestorePage
+
 # 添加项目路径
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -20,7 +23,7 @@ def run_with_config(config_file: str = None):
     """使用配置文件执行测试"""
     # 加载配置
     config = get_config(config_file)
-    
+
     # 设置日志
     setup_logging(
         log_dir=config.log.log_dir,
@@ -28,41 +31,48 @@ def run_with_config(config_file: str = None):
         console_enabled=config.log.console_enabled,
         file_enabled=config.log.file_enabled
     )
-    
+
     logger = get_logger()
     logger.info("=" * 60)
     logger.info("移动端自动化测试框架启动")
     logger.info("=" * 60)
-    
+
     # 导入测试用例
     from mobile_automation_framework.tests.test_login import TestLogin
     from mobile_automation_framework.tests.test_home import TestHome
-    
+
     # 创建测试用例列表
     test_cases = []
-    
+
     # 示例：添加测试方法
     driver_mgr = get_driver_manager()
     driver = driver_mgr.create_driver(platform="android")
-    
+
     # 创建测试实例并收集用例
     login_test = TestLogin()
     home_test = TestHome()
-    
+
     # 这里简化处理，实际应该使用测试发现机制
     # 示例用例函数
     def test_login_success():
         from mobile_automation_framework.pages.login_page import LoginPage
         page = LoginPage(driver)
-        page.login("testuser", "password123")
-    
+        page.login("13511110001", "qwer1234")
+        # 2. 等待跳转
+        import time
+        time.sleep(3)
+        cloud_restore_page= CloudRestorePage(driver)
+        assert cloud_restore_page.is_login_success() == True
+        assert  True
+
+
     def test_home_display():
         from mobile_automation_framework.pages.home_page import HomePage
         page = HomePage(driver)
         assert page.is_element_exist(page.SEARCH_BOX)
-    
+
     test_cases = [test_login_success, test_home_display]
-    
+
     # 创建执行器并运行
     runner = TestRunner(
         report_dir=config.report.output_dir,
@@ -70,17 +80,17 @@ def run_with_config(config_file: str = None):
         max_workers=config.test.max_workers if config.test.parallel else 1,
         retry_count=config.test.retry_count
     )
-    
+
     try:
         results = runner.run(
             test_cases=test_cases,
             suite_name="回归测试套件"
         )
-        
+
         # 返回执行结果
         failed_count = sum(1 for r in results if r.status.value == "fail")
         return failed_count == 0
-        
+
     finally:
         driver_mgr.quit_all()
 
@@ -88,7 +98,7 @@ def run_with_config(config_file: str = None):
 def run_pytest(test_path: str = "mobile_automation_framework/tests"):
     """使用pytest执行测试"""
     import subprocess
-    
+
     cmd = [
         "python", "-m", "pytest",
         test_path,
@@ -97,7 +107,7 @@ def run_pytest(test_path: str = "mobile_automation_framework/tests"):
         "--self-contained-html",
         "-n", "auto"  # 并行执行
     ]
-    
+
     result = subprocess.run(cmd)
     return result.returncode == 0
 
@@ -126,14 +136,14 @@ def main():
         default="mobile_automation_framework/tests",
         help="测试用例路径"
     )
-    
+
     args = parser.parse_args()
-    
+
     if args.pytest:
         success = run_pytest(args.path)
     else:
         success = run_with_config(args.config)
-    
+
     sys.exit(0 if success else 1)
 
 

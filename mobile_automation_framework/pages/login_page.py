@@ -2,7 +2,8 @@
 登录页面
 封装云校园App登录相关操作
 """
-from ..core.base_page import BasePage, ElementLocator
+from mobile_automation_framework.core.base_page import BasePage, ElementLocator
+from mobile_automation_framework.core.base_page import BasePage, ElementLocator
 
 
 class LoginPage(BasePage):

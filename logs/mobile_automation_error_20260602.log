@@ -207,3 +207,21 @@ Error: Error executing adbExec. Original error: 'Command ''C:\Users\Asus\AppData
     at Socket.<anonymous> (node:internal/child_process:481:11)
     at Socket.emit (node:events:509:28)
     at Pipe.<anonymous> (node:net:350:12)
+2026-06-02 14:02:22,511 - mobile_automation - ERROR - 元素未找到: 手机号输入框
+2026-06-02 14:02:23,996 - mobile_automation - ERROR - [HOOK] 用例失败: test_login_success, 错误: Message: 元素未找到: id=com.wgyq.cloudcampus:id/et_phone; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+
+2026-06-02 14:02:23,996 - mobile_automation - ERROR - ✗ 用例失败: test_login_success
+2026-06-02 14:02:23,996 - mobile_automation - ERROR - 错误: Message: 元素未找到: id=com.wgyq.cloudcampus:id/et_phone; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+
+2026-06-02 14:02:25,357 - mobile_automation - ERROR - [HOOK] 用例失败: test_home_display, 错误: 'HomePage' object has no attribute 'SEARCH_BOX'
+2026-06-02 14:02:25,357 - mobile_automation - ERROR - ✗ 用例失败: test_home_display
+2026-06-02 14:02:25,357 - mobile_automation - ERROR - 错误: 'HomePage' object has no attribute 'SEARCH_BOX'
+2026-06-02 14:50:30,255 - mobile_automation - ERROR - [HOOK] 用例失败: test_home_display, 错误: 'HomePage' object has no attribute 'SEARCH_BOX'
+2026-06-02 14:50:30,256 - mobile_automation - ERROR - ✗ 用例失败: test_home_display
+2026-06-02 14:50:30,256 - mobile_automation - ERROR - 错误: 'HomePage' object has no attribute 'SEARCH_BOX'
+2026-06-02 23:14:28,158 - mobile_automation - ERROR - [HOOK] 用例失败: test_login_success, 错误: 'LoginPage' object has no attribute 'SEARCH_BOX'
+2026-06-02 23:14:28,159 - mobile_automation - ERROR - ✗ 用例失败: test_login_success
+2026-06-02 23:14:28,160 - mobile_automation - ERROR - 错误: 'LoginPage' object has no attribute 'SEARCH_BOX'
+2026-06-02 23:14:28,720 - mobile_automation - ERROR - [HOOK] 用例失败: test_home_display, 错误: 'HomePage' object has no attribute 'SEARCH_BOX'
+2026-06-02 23:14:28,721 - mobile_automation - ERROR - ✗ 用例失败: test_home_display
+2026-06-02 23:14:28,721 - mobile_automation - ERROR - 错误: 'HomePage' object has no attribute 'SEARCH_BOX'

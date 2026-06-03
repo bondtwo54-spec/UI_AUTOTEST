@@ -257,3 +257,167 @@ Error: Error executing adbExec. Original error: 'Command ''C:\Users\Asus\AppData
     at Socket.<anonymous> (node:internal/child_process:481:11)
     at Socket.emit (node:events:509:28)
     at Pipe.<anonymous> (node:net:350:12)
+2026-06-02 14:01:44,520 - mobile_automation - INFO - ============================================================
+2026-06-02 14:01:44,520 - mobile_automation - INFO - 移动端自动化测试框架启动
+2026-06-02 14:01:44,520 - mobile_automation - INFO - ============================================================
+2026-06-02 14:01:44,592 - mobile_automation - INFO - [步骤 1] 创建 ANDROID 驱动
+2026-06-02 14:01:44,592 - mobile_automation - INFO - 连接Appium服务器: http://127.0.0.1:4723
+2026-06-02 14:01:50,889 - mobile_automation - INFO - 驱动创建成功: android
+2026-06-02 14:01:50,890 - mobile_automation - INFO - ============================================================
+2026-06-02 14:01:50,890 - mobile_automation - INFO - 开始执行测试套件: 回归测试套件
+2026-06-02 14:01:50,890 - mobile_automation - INFO - 用例数量: 2
+2026-06-02 14:01:50,890 - mobile_automation - INFO - 并发数: 1
+2026-06-02 14:01:50,890 - mobile_automation - INFO - 重试次数: 1
+2026-06-02 14:01:50,890 - mobile_automation - INFO - ============================================================
+2026-06-02 14:01:50,890 - mobile_automation - INFO - 
+==================================================
+2026-06-02 14:01:50,890 - mobile_automation - INFO - 执行用例: test_login_success
+2026-06-02 14:01:50,891 - mobile_automation - INFO - 描述: 
+2026-06-02 14:01:50,891 - mobile_automation - INFO - ==================================================
+2026-06-02 14:01:50,891 - mobile_automation - INFO - [HOOK] 开始执行用例: test_login_success
+2026-06-02 14:01:50,891 - mobile_automation - INFO - [步骤 1] 输入手机号: testuser
+2026-06-02 14:02:22,511 - mobile_automation - ERROR - 元素未找到: 手机号输入框
+2026-06-02 14:02:23,996 - mobile_automation - INFO - 截图保存: reports/screenshots/fail_test_login_success
+2026-06-02 14:02:23,996 - mobile_automation - ERROR - [HOOK] 用例失败: test_login_success, 错误: Message: 元素未找到: id=com.wgyq.cloudcampus:id/et_phone; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+
+2026-06-02 14:02:23,996 - mobile_automation - ERROR - ✗ 用例失败: test_login_success
+2026-06-02 14:02:23,996 - mobile_automation - ERROR - 错误: Message: 元素未找到: id=com.wgyq.cloudcampus:id/et_phone; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+
+2026-06-02 14:02:23,996 - mobile_automation - INFO - [HOOK] 用例执行结束: test_login_success, 结果: 成功
+2026-06-02 14:02:23,997 - mobile_automation - INFO - 
+==================================================
+2026-06-02 14:02:23,997 - mobile_automation - INFO - 执行用例: test_home_display
+2026-06-02 14:02:23,997 - mobile_automation - INFO - 描述: 
+2026-06-02 14:02:23,997 - mobile_automation - INFO - ==================================================
+2026-06-02 14:02:23,997 - mobile_automation - INFO - [HOOK] 开始执行用例: test_home_display
+2026-06-02 14:02:25,356 - mobile_automation - INFO - 截图保存: reports/screenshots/fail_test_home_display
+2026-06-02 14:02:25,357 - mobile_automation - ERROR - [HOOK] 用例失败: test_home_display, 错误: 'HomePage' object has no attribute 'SEARCH_BOX'
+2026-06-02 14:02:25,357 - mobile_automation - ERROR - ✗ 用例失败: test_home_display
+2026-06-02 14:02:25,357 - mobile_automation - ERROR - 错误: 'HomePage' object has no attribute 'SEARCH_BOX'
+2026-06-02 14:02:25,358 - mobile_automation - INFO - [HOOK] 用例执行结束: test_home_display, 结果: 成功
+2026-06-02 14:02:25,359 - mobile_automation - INFO - HTML报告已生成: reports\report.html
+2026-06-02 14:02:25,362 - mobile_automation - INFO - JSON报告已生成: reports\report.json
+2026-06-02 14:02:25,362 - mobile_automation - INFO - 
+============================================================
+2026-06-02 14:02:25,362 - mobile_automation - INFO - 测试执行汇总
+2026-06-02 14:02:25,363 - mobile_automation - INFO - ============================================================
+2026-06-02 14:02:25,363 - mobile_automation - INFO - 总用例数: 2
+2026-06-02 14:02:25,363 - mobile_automation - INFO - 通过: 0 ✓
+2026-06-02 14:02:25,363 - mobile_automation - INFO - 失败: 2 ✗
+2026-06-02 14:02:25,363 - mobile_automation - INFO - 跳过: 0 ⚠
+2026-06-02 14:02:25,363 - mobile_automation - INFO - 错误: 0 ✗
+2026-06-02 14:02:25,363 - mobile_automation - INFO - 通过率: 0.0%
+2026-06-02 14:02:25,364 - mobile_automation - INFO - 总耗时: 34.47s
+2026-06-02 14:02:25,364 - mobile_automation - INFO - ============================================================
+2026-06-02 14:02:25,364 - mobile_automation - INFO - [步骤 2] 关闭所有驱动
+2026-06-02 14:02:25,364 - mobile_automation - INFO - [步骤 3] 关闭驱动: android
+2026-06-02 14:02:26,207 - mobile_automation - INFO - 驱动已关闭: android
+2026-06-02 14:49:59,842 - mobile_automation - INFO - ============================================================
+2026-06-02 14:49:59,842 - mobile_automation - INFO - 移动端自动化测试框架启动
+2026-06-02 14:49:59,842 - mobile_automation - INFO - ============================================================
+2026-06-02 14:49:59,915 - mobile_automation - INFO - [步骤 1] 创建 ANDROID 驱动
+2026-06-02 14:49:59,915 - mobile_automation - INFO - 连接Appium服务器: http://127.0.0.1:4723
+2026-06-02 14:50:05,994 - mobile_automation - INFO - 驱动创建成功: android
+2026-06-02 14:50:05,995 - mobile_automation - INFO - ============================================================
+2026-06-02 14:50:05,996 - mobile_automation - INFO - 开始执行测试套件: 回归测试套件
+2026-06-02 14:50:05,996 - mobile_automation - INFO - 用例数量: 2
+2026-06-02 14:50:05,996 - mobile_automation - INFO - 并发数: 1
+2026-06-02 14:50:05,996 - mobile_automation - INFO - 重试次数: 1
+2026-06-02 14:50:05,996 - mobile_automation - INFO - ============================================================
+2026-06-02 14:50:05,996 - mobile_automation - INFO - 
+==================================================
+2026-06-02 14:50:05,996 - mobile_automation - INFO - 执行用例: test_login_success
+2026-06-02 14:50:05,997 - mobile_automation - INFO - 描述: 
+2026-06-02 14:50:05,997 - mobile_automation - INFO - ==================================================
+2026-06-02 14:50:05,997 - mobile_automation - INFO - [HOOK] 开始执行用例: test_login_success
+2026-06-02 14:50:05,997 - mobile_automation - INFO - [步骤 1] 输入手机号: testuser
+2026-06-02 14:50:26,243 - mobile_automation - INFO - [步骤 2] 输入文本到: 手机号输入框
+2026-06-02 14:50:27,314 - mobile_automation - INFO - [步骤 3] 输入密码
+2026-06-02 14:50:27,847 - mobile_automation - INFO - [步骤 4] 输入文本到: 密码输入框
+2026-06-02 14:50:29,609 - mobile_automation - INFO - [步骤 5] 点击元素: 登录按钮
+2026-06-02 14:50:29,711 - mobile_automation - INFO - ✓ 用例通过: test_login_success (23.71s)
+2026-06-02 14:50:29,712 - mobile_automation - INFO - [HOOK] 用例执行结束: test_login_success, 结果: 成功
+2026-06-02 14:50:29,712 - mobile_automation - INFO - 
+==================================================
+2026-06-02 14:50:29,712 - mobile_automation - INFO - 执行用例: test_home_display
+2026-06-02 14:50:29,712 - mobile_automation - INFO - 描述: 
+2026-06-02 14:50:29,713 - mobile_automation - INFO - ==================================================
+2026-06-02 14:50:29,713 - mobile_automation - INFO - [HOOK] 开始执行用例: test_home_display
+2026-06-02 14:50:30,255 - mobile_automation - INFO - 截图保存: reports/screenshots/fail_test_home_display
+2026-06-02 14:50:30,255 - mobile_automation - ERROR - [HOOK] 用例失败: test_home_display, 错误: 'HomePage' object has no attribute 'SEARCH_BOX'
+2026-06-02 14:50:30,256 - mobile_automation - ERROR - ✗ 用例失败: test_home_display
+2026-06-02 14:50:30,256 - mobile_automation - ERROR - 错误: 'HomePage' object has no attribute 'SEARCH_BOX'
+2026-06-02 14:50:30,256 - mobile_automation - INFO - [HOOK] 用例执行结束: test_home_display, 结果: 成功
+2026-06-02 14:50:30,257 - mobile_automation - INFO - HTML报告已生成: reports\report.html
+2026-06-02 14:50:30,257 - mobile_automation - INFO - JSON报告已生成: reports\report.json
+2026-06-02 14:50:30,258 - mobile_automation - INFO - 
+============================================================
+2026-06-02 14:50:30,258 - mobile_automation - INFO - 测试执行汇总
+2026-06-02 14:50:30,258 - mobile_automation - INFO - ============================================================
+2026-06-02 14:50:30,258 - mobile_automation - INFO - 总用例数: 2
+2026-06-02 14:50:30,258 - mobile_automation - INFO - 通过: 1 ✓
+2026-06-02 14:50:30,258 - mobile_automation - INFO - 失败: 1 ✗
+2026-06-02 14:50:30,258 - mobile_automation - INFO - 跳过: 0 ⚠
+2026-06-02 14:50:30,258 - mobile_automation - INFO - 错误: 0 ✗
+2026-06-02 14:50:30,258 - mobile_automation - INFO - 通过率: 50.0%
+2026-06-02 14:50:30,258 - mobile_automation - INFO - 总耗时: 24.26s
+2026-06-02 14:50:30,258 - mobile_automation - INFO - ============================================================
+2026-06-02 14:50:30,258 - mobile_automation - INFO - [步骤 2] 关闭所有驱动
+2026-06-02 14:50:30,258 - mobile_automation - INFO - [步骤 3] 关闭驱动: android
+2026-06-02 14:50:30,909 - mobile_automation - INFO - 驱动已关闭: android
+2026-06-02 23:14:18,215 - mobile_automation - INFO - ============================================================
+2026-06-02 23:14:18,216 - mobile_automation - INFO - 移动端自动化测试框架启动
+2026-06-02 23:14:18,216 - mobile_automation - INFO - ============================================================
+2026-06-02 23:14:18,345 - mobile_automation - INFO - [步骤 1] 创建 ANDROID 驱动
+2026-06-02 23:14:18,346 - mobile_automation - INFO - 连接Appium服务器: http://127.0.0.1:4723
+2026-06-02 23:14:23,785 - mobile_automation - INFO - 驱动创建成功: android
+2026-06-02 23:14:23,786 - mobile_automation - INFO - ============================================================
+2026-06-02 23:14:23,787 - mobile_automation - INFO - 开始执行测试套件: 回归测试套件
+2026-06-02 23:14:23,787 - mobile_automation - INFO - 用例数量: 2
+2026-06-02 23:14:23,787 - mobile_automation - INFO - 并发数: 1
+2026-06-02 23:14:23,787 - mobile_automation - INFO - 重试次数: 1
+2026-06-02 23:14:23,787 - mobile_automation - INFO - ============================================================
+2026-06-02 23:14:23,787 - mobile_automation - INFO - 
+==================================================
+2026-06-02 23:14:23,787 - mobile_automation - INFO - 执行用例: test_login_success
+2026-06-02 23:14:23,788 - mobile_automation - INFO - 描述: 
+2026-06-02 23:14:23,788 - mobile_automation - INFO - ==================================================
+2026-06-02 23:14:23,788 - mobile_automation - INFO - [HOOK] 开始执行用例: test_login_success
+2026-06-02 23:14:23,788 - mobile_automation - INFO - [步骤 1] 输入手机号: testuser
+2026-06-02 23:14:23,870 - mobile_automation - INFO - [步骤 2] 输入文本到: 手机号输入框
+2026-06-02 23:14:25,022 - mobile_automation - INFO - [步骤 3] 输入密码
+2026-06-02 23:14:25,650 - mobile_automation - INFO - [步骤 4] 输入文本到: 密码输入框
+2026-06-02 23:14:27,383 - mobile_automation - INFO - [步骤 5] 点击元素: 登录按钮
+2026-06-02 23:14:28,157 - mobile_automation - INFO - 截图保存: reports/screenshots/fail_test_login_success
+2026-06-02 23:14:28,158 - mobile_automation - ERROR - [HOOK] 用例失败: test_login_success, 错误: 'LoginPage' object has no attribute 'SEARCH_BOX'
+2026-06-02 23:14:28,159 - mobile_automation - ERROR - ✗ 用例失败: test_login_success
+2026-06-02 23:14:28,160 - mobile_automation - ERROR - 错误: 'LoginPage' object has no attribute 'SEARCH_BOX'
+2026-06-02 23:14:28,160 - mobile_automation - INFO - [HOOK] 用例执行结束: test_login_success, 结果: 成功
+2026-06-02 23:14:28,160 - mobile_automation - INFO - 
+==================================================
+2026-06-02 23:14:28,161 - mobile_automation - INFO - 执行用例: test_home_display
+2026-06-02 23:14:28,161 - mobile_automation - INFO - 描述: 
+2026-06-02 23:14:28,161 - mobile_automation - INFO - ==================================================
+2026-06-02 23:14:28,161 - mobile_automation - INFO - [HOOK] 开始执行用例: test_home_display
+2026-06-02 23:14:28,720 - mobile_automation - INFO - 截图保存: reports/screenshots/fail_test_home_display
+2026-06-02 23:14:28,720 - mobile_automation - ERROR - [HOOK] 用例失败: test_home_display, 错误: 'HomePage' object has no attribute 'SEARCH_BOX'
+2026-06-02 23:14:28,721 - mobile_automation - ERROR - ✗ 用例失败: test_home_display
+2026-06-02 23:14:28,721 - mobile_automation - ERROR - 错误: 'HomePage' object has no attribute 'SEARCH_BOX'
+2026-06-02 23:14:28,722 - mobile_automation - INFO - [HOOK] 用例执行结束: test_home_display, 结果: 成功
+2026-06-02 23:14:28,724 - mobile_automation - INFO - HTML报告已生成: reports\report.html
+2026-06-02 23:14:28,726 - mobile_automation - INFO - JSON报告已生成: reports\report.json
+2026-06-02 23:14:28,727 - mobile_automation - INFO - 
+============================================================
+2026-06-02 23:14:28,727 - mobile_automation - INFO - 测试执行汇总
+2026-06-02 23:14:28,727 - mobile_automation - INFO - ============================================================
+2026-06-02 23:14:28,727 - mobile_automation - INFO - 总用例数: 2
+2026-06-02 23:14:28,727 - mobile_automation - INFO - 通过: 0 ✓
+2026-06-02 23:14:28,727 - mobile_automation - INFO - 失败: 2 ✗
+2026-06-02 23:14:28,727 - mobile_automation - INFO - 跳过: 0 ⚠
+2026-06-02 23:14:28,728 - mobile_automation - INFO - 错误: 0 ✗
+2026-06-02 23:14:28,728 - mobile_automation - INFO - 通过率: 0.0%
+2026-06-02 23:14:28,728 - mobile_automation - INFO - 总耗时: 4.94s
+2026-06-02 23:14:28,728 - mobile_automation - INFO - ============================================================
+2026-06-02 23:14:28,728 - mobile_automation - INFO - [步骤 2] 关闭所有驱动
+2026-06-02 23:14:28,728 - mobile_automation - INFO - [步骤 3] 关闭驱动: android
+2026-06-02 23:14:29,511 - mobile_automation - INFO - 驱动已关闭: android

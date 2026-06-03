@@ -10,9 +10,10 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, NoSuchElementException
 
-from ..drivers.driver_manager import get_driver_manager
+from mobile_automation_framework.drivers.driver_manager import get_driver_manager
 from ..utils.logger import get_logger, StepLogger
 from ..hooks.hook_manager import hook_manager, HookPoint
+from mobile_automation_framework.drivers.driver_manager import get_driver_manager
 
 
 class ElementLocator:
