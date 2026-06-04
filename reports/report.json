@@ -1,14 +1,14 @@
 {
   "title": "移动端自动化测试报告",
-  "generated_at": "2026-06-04T11:21:28.594698",
+  "generated_at": "2026-06-04T22:46:35.566634",
   "summary": {
     "total": 2,
-    "passed": 1,
-    "failed": 1,
+    "passed": 0,
+    "failed": 2,
     "skipped": 0,
     "errors": 0,
-    "pass_rate": 50.0,
-    "duration": 678.293542
+    "pass_rate": 0.0,
+    "duration": 150.801653
   },
   "suites": [
     {
@@ -18,30 +18,30 @@
         {
           "name": "test_login_success",
           "description": "",
-          "status": "TestStatus.PASS",
-          "duration": 677.683925,
-          "start_time": "2026-06-04T11:10:10.290129",
-          "end_time": "2026-06-04T11:21:27.974054",
+          "status": "TestStatus.FAIL",
+          "duration": 150.367801,
+          "start_time": "2026-06-04T22:44:04.761385",
+          "end_time": "2026-06-04T22:46:35.129186",
           "steps": [],
-          "error_message": "",
-          "error_traceback": "",
+          "error_message": "'LogoutPage' object has no attribute 'self'",
+          "error_traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Asus\\PycharmProjects\\sync-QA\\mobile_automation_framework\\core\\test_runner.py\", line 200, in _execute_single\n    test_case()\n    ~~~~~~~~~^^\n  File \"C:\\Users\\Asus\\PycharmProjects\\sync-QA\\run_tests.py\", line 81, in test_login_success\n    popup_count = logout_page.handle_all_popups()\n  File \"C:\\Users\\Asus\\PycharmProjects\\sync-QA\\mobile_automation_framework\\pages\\logout_page.py\", line 117, in handle_all_popups\n    if self.self.is_element_present(first_dialog_title, timeout=2):\n       ^^^^^^^^^\nAttributeError: 'LogoutPage' object has no attribute 'self'\n",
           "tags": []
         },
         {
           "name": "test_home_display",
           "description": "",
           "status": "TestStatus.FAIL",
-          "duration": 0.609617,
-          "start_time": "2026-06-04T11:21:27.980713",
-          "end_time": "2026-06-04T11:21:28.590330",
+          "duration": 0.433852,
+          "start_time": "2026-06-04T22:46:35.131405",
+          "end_time": "2026-06-04T22:46:35.565257",
           "steps": [],
           "error_message": "'HomePage' object has no attribute 'SEARCH_BOX'",
-          "error_traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Asus\\PycharmProjects\\sync-QA\\mobile_automation_framework\\core\\test_runner.py\", line 200, in _execute_single\n    test_case()\n    ~~~~~~~~~^^\n  File \"C:\\Users\\Asus\\PycharmProjects\\sync-QA\\run_tests.py\", line 79, in test_home_display\n    assert page.is_element_exist(page.SEARCH_BOX)\n                                 ^^^^^^^^^^^^^^^\nAttributeError: 'HomePage' object has no attribute 'SEARCH_BOX'\n",
+          "error_traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Asus\\PycharmProjects\\sync-QA\\mobile_automation_framework\\core\\test_runner.py\", line 200, in _execute_single\n    test_case()\n    ~~~~~~~~~^^\n  File \"C:\\Users\\Asus\\PycharmProjects\\sync-QA\\run_tests.py\", line 92, in test_home_display\n    assert page.is_element_exist(page.SEARCH_BOX)\n                                 ^^^^^^^^^^^^^^^\nAttributeError: 'HomePage' object has no attribute 'SEARCH_BOX'\n",
           "tags": []
         }
       ],
-      "start_time": "2026-06-04T11:10:10.289515",
-      "end_time": "2026-06-04T11:21:28.591788"
+      "start_time": "2026-06-04T22:44:04.760779",
+      "end_time": "2026-06-04T22:46:35.565529"
     }
   ]
 }

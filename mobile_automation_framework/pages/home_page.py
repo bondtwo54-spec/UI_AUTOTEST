@@ -18,19 +18,20 @@ class HomePage(BasePage):
     NAV_DISCOVER = ElementLocator.xpath("//android.widget.TextView[@text='发现']", "发现导航")
     NAV_MESSAGE = ElementLocator.xpath("//android.widget.TextView[@text='消息']", "消息导航")
     NAV_PROFILE = ElementLocator.xpath("//android.widget.TextView[@text='我的']", "我的导航")
-    MY_BUTTON = ElementLocator.id("com.wgyq.cloudcampus:id/lottie_view_mine", "我的按钮")
+    MY_BUTTON = ElementLocator.id("com.wgyq.cloudcampus:id/rlMine", "我的按钮")
     WITHDRAW_BUTTON  = ElementLocator.xpath("//android.widget.TextView[@text =‘提现’]", "提现")
-    SETTINGS_BUTTON = ElementLocator.id("com.wyqz.cloudcampus:id/fireworks_lottie_view", "齿轮按钮")
+    SETTINGS_BUTTON = ElementLocator.id("com.wgyq.cloudcampus:id/imgSetting", "齿轮/设置按钮")
 
     # 各种弹框关闭按钮定位器
     CLOSE_BUTTONS = [
-        (By.ID, "com.wgyq.cloudcampus:id/icon_close"),  # 你的关闭按钮
-        (By.ID, "com.wgyq.cloudcampus:id/close"),
-        (By.ID, "com.wgyq.cloudcampus:id/iv_close"),
-        (By.ID, "com.wgyq.cloudcampus:id/btn_cancel"),
-        (By.XPATH, "//android.widget.ImageView[@clickable='true']"),
-        (By.XPATH, "//*[@text='关闭' or @text='跳过' or @text='取消' or @text='知道了']"),
+        (By.ID, "com.wgyq.cloudcampus:id/tvButton2"),  # 你的关闭按钮
+        (By.ID, "com.wgyq.cloudcampus:id/icon_close")
+
     ]
+    # (By.ID, "com.wgyq.cloudcampus:id/iv_close"),
+    # (By.ID, "com.wgyq.cloudcampus:id/btn_cancel"),
+    # (By.XPATH, "//android.widget.ImageView[@clickable='true']"),
+    # (By.XPATH, "//*[@text='关闭' or @text='跳过' or @text='取消' or @text='知道了']"),
 
     def is_popup_present(self):
         """检查是否有弹框"""
@@ -48,7 +49,7 @@ class HomePage(BasePage):
             for locator in self.CLOSE_BUTTONS:
                 try:
                     if self.is_element_present(locator, timeout=2):
-                        self.click_element(locator, timeout=3)
+                        self.click(locator, timeout=3)
                         print(f"✓ 已关闭弹框（使用定位器: {locator}）")
                         return True
                 except:
@@ -183,11 +184,9 @@ class HomePage(BasePage):
         return False
     def click_settings(self) -> 'HomePage':
         """点击关闭按钮"""
-        if self.is_element_exist(self.NAV_PROFILE, timeout=2):
+        if self.is_element_exist(self.SETTINGS_BUTTON, timeout=2):
             self.logger.info("✓ 找到'设置'按钮")
-            self.click(self.CLOSE_BUTTON)
-
-        self.click(self.SETTINGS_BUTTON)
+            self.click(self.SETTINGS_BUTTON)
         return self
 
 

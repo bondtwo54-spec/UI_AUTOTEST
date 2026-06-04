@@ -7,9 +7,11 @@ import sys
 import argparse
 from pathlib import Path
 
-
+from pages import logout_page
 from pages.cloud_restore_page import CloudRestorePage
 from mobile_automation_framework.pages.cloud_restore_page import CloudRestorePage
+from pages.logout_page import LogoutPage
+from pages.setting_page import SettingPage
 
 # 添加项目路径
 sys.path.insert(0, str(Path(__file__).parent))
@@ -64,12 +66,22 @@ def run_with_config(config_file: str = None):
         import time
         time.sleep(3)
         home_page = HomePage(driver)
+        sitting_page = SettingPage(driver)
+        logout_page=LogoutPage(driver)
         #home_page.wait_for_page_loaded()
 
         # 处理所有弹框
         popup_count = home_page.handle_all_popups()
         print(f"✓ 步骤2：处理了 {popup_count} 个弹框")
         home_page.click_settings()
+        time.sleep(3)
+        sitting_page.click_phone()
+        time.sleep(3)
+        logout_page.click_exit()
+        popup_count = logout_page.handle_all_popups()
+        print(f"✓ 步骤2：处理了 {popup_count} 个弹框")
+
+
         assert home_page.is_on_home_page() == True
 
 
