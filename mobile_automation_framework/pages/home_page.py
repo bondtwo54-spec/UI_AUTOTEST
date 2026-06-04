@@ -20,6 +20,8 @@ class HomePage(BasePage):
     NAV_PROFILE = ElementLocator.xpath("//android.widget.TextView[@text='我的']", "我的导航")
     MY_BUTTON = ElementLocator.id("com.wgyq.cloudcampus:id/lottie_view_mine", "我的按钮")
     WITHDRAW_BUTTON  = ElementLocator.xpath("//android.widget.TextView[@text =‘提现’]", "提现")
+    SETTINGS_BUTTON = ElementLocator.id("com.wyqz.cloudcampus:id/fireworks_lottie_view", "齿轮按钮")
+
     # 各种弹框关闭按钮定位器
     CLOSE_BUTTONS = [
         (By.ID, "com.wgyq.cloudcampus:id/icon_close"),  # 你的关闭按钮
@@ -179,4 +181,15 @@ class HomePage(BasePage):
         # 都没找到，返回 False
         self.logger.warning("未找到我的页面标识元素")
         return False
+    def click_settings(self) -> 'HomePage':
+        """点击关闭按钮"""
+        if self.is_element_exist(self.NAV_PROFILE, timeout=2):
+            self.logger.info("✓ 找到'设置'按钮")
+            self.click(self.CLOSE_BUTTON)
+
+        self.click(self.SETTINGS_BUTTON)
+        return self
+
+
+
 

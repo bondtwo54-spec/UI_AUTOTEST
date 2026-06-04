@@ -69,6 +69,7 @@ def run_with_config(config_file: str = None):
         # 处理所有弹框
         popup_count = home_page.handle_all_popups()
         print(f"✓ 步骤2：处理了 {popup_count} 个弹框")
+        home_page.click_settings()
         assert home_page.is_on_home_page() == True
 
 
