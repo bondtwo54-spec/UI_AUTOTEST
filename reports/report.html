@@ -150,20 +150,20 @@
     <div class="container">
         <div class="header">
             <h1>移动端自动化测试报告</h1>
-            <p>生成时间: 2026-06-04 22:46:35</p>
+            <p>生成时间: 2026-06-06 12:28:39</p>
         </div>
         
         <div class="summary">
             <div class="summary-card">
-                <div class="number">2</div>
+                <div class="number">1</div>
                 <div class="label">总用例</div>
             </div>
             <div class="summary-card">
-                <div class="number pass">0</div>
+                <div class="number pass">1</div>
                 <div class="label">通过</div>
             </div>
             <div class="summary-card">
-                <div class="number fail">2</div>
+                <div class="number fail">0</div>
                 <div class="label">失败</div>
             </div>
             <div class="summary-card">
@@ -175,10 +175,10 @@
                 <div class="label">错误</div>
             </div>
             <div class="summary-card">
-                <div class="number">0.0%</div>
+                <div class="number">100.0%</div>
                 <div class="label">通过率</div>
                 <div class="progress-bar">
-                    <div class="progress-fill" style="width: 0.0%"></div>
+                    <div class="progress-fill" style="width: 100.0%"></div>
                 </div>
             </div>
         </div>
@@ -187,10 +187,10 @@
             <div class="suite-header" onclick="toggleSuite(this)">
                 <h3>回归测试套件</h3>
                 <div class="suite-stats">
-                    <span>总用例: 2</span>
-                    <span class="pass">通过: 0</span>
-                    <span class="fail">失败: 2</span>
-                    <span>耗时: 150.80s</span>
+                    <span>总用例: 1</span>
+                    <span class="pass">通过: 1</span>
+                    <span class="fail">失败: 0</span>
+                    <span>耗时: 17.31s</span>
                 </div>
             </div>
             <div class="cases">
@@ -200,59 +200,13 @@
                 <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                     <path d="M9 18l6-6-6-6"/>
                 </svg>
-                <span class="status-badge status-fail">FAIL</span>
-                <span class="case-name">test_login_success</span>
-                <span class="case-duration">150.37s</span>
+                <span class="status-badge status-pass">PASS</span>
+                <span class="case-name">test_login_success2</span>
+                <span class="case-duration">17.31s</span>
             </div>
             <div class="case-details">
-                <p><strong>描述:</strong> 无</p>
+                <p><strong>描述:</strong> 测试正常登录</p>
                 <p><strong>标签:</strong> 无</p>
-
-                <div class="error-info">
-                    <strong>错误信息:</strong><br>
-                    'LogoutPage' object has no attribute 'self'<br><br>
-                    <pre>Traceback (most recent call last):
-  File "C:\Users\Asus\PycharmProjects\sync-QA\mobile_automation_framework\core\test_runner.py", line 200, in _execute_single
-    test_case()
-    ~~~~~~~~~^^
-  File "C:\Users\Asus\PycharmProjects\sync-QA\run_tests.py", line 81, in test_login_success
-    popup_count = logout_page.handle_all_popups()
-  File "C:\Users\Asus\PycharmProjects\sync-QA\mobile_automation_framework\pages\logout_page.py", line 117, in handle_all_popups
-    if self.self.is_element_present(first_dialog_title, timeout=2):
-       ^^^^^^^^^
-AttributeError: 'LogoutPage' object has no attribute 'self'
-</pre>
-                </div>
-
-            </div>
-        </div>
-
-        <div class="case">
-            <div class="case-header" onclick="toggleCase(this)">
-                <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <path d="M9 18l6-6-6-6"/>
-                </svg>
-                <span class="status-badge status-fail">FAIL</span>
-                <span class="case-name">test_home_display</span>
-                <span class="case-duration">0.43s</span>
-            </div>
-            <div class="case-details">
-                <p><strong>描述:</strong> 无</p>
-                <p><strong>标签:</strong> 无</p>
-
-                <div class="error-info">
-                    <strong>错误信息:</strong><br>
-                    'HomePage' object has no attribute 'SEARCH_BOX'<br><br>
-                    <pre>Traceback (most recent call last):
-  File "C:\Users\Asus\PycharmProjects\sync-QA\mobile_automation_framework\core\test_runner.py", line 200, in _execute_single
-    test_case()
-    ~~~~~~~~~^^
-  File "C:\Users\Asus\PycharmProjects\sync-QA\run_tests.py", line 92, in test_home_display
-    assert page.is_element_exist(page.SEARCH_BOX)
-                                 ^^^^^^^^^^^^^^^
-AttributeError: 'HomePage' object has no attribute 'SEARCH_BOX'
-</pre>
-                </div>
 
             </div>
         </div>

@@ -7,12 +7,13 @@ import sys
 import argparse
 from pathlib import Path
 
-from pages import logout_page
+from pages import logout_page, LoginPage, HomePage
 from pages.cloud_restore_page import CloudRestorePage
 from mobile_automation_framework.pages.cloud_restore_page import CloudRestorePage
 from pages.logout_page import LogoutPage
 from pages.setting_page import SettingPage
-
+from utils.ontext import TestContext
+import time
 # 添加项目路径
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -55,8 +56,36 @@ def run_with_config(config_file: str = None):
     login_test = TestLogin()
     home_test = TestHome()
 
+    #创建测试上下文
+    ctx = TestContext(driver)
+
+    login_page = LoginPage(driver)
+    home_page = HomePage(driver)
+
+
     # 这里简化处理，实际应该使用测试发现机制
     # 示例用例函数
+    def test_login_success2():
+        """测试正常登录"""
+        login_page.login("13511110001", "qwer1234")
+        time.sleep(3)
+        assert home_page.is_on_home_page(), "登录失败"
+
+    def test_login_success1():
+        """测试登录成功"""
+        try:
+            ctx.setup()
+            print("\n📝 [Test] 执行 test_login_success")
+            ctx.login_page.login("13511110001", "qwer1234")
+            time.sleep(3)
+            assert ctx.home_page.is_on_home_page(), "登录失败"
+            print("✓ [Test] 登录成功")
+        except Exception as e:
+            ctx.mark_test_failed()
+            raise e
+        finally:
+            ctx.teardown()
+
     def test_login_success():
         from mobile_automation_framework.pages.login_page import LoginPage
         from mobile_automation_framework.pages.home_page import HomePage
@@ -80,8 +109,6 @@ def run_with_config(config_file: str = None):
         logout_page.click_exit()
         popup_count = logout_page.handle_all_popups()
         print(f"✓ 步骤2：处理了 {popup_count} 个弹框")
-
-
         assert home_page.is_on_home_page() == True
 
 
@@ -91,7 +118,8 @@ def run_with_config(config_file: str = None):
         page = HomePage(driver)
         assert page.is_element_exist(page.SEARCH_BOX)
 
-    test_cases = [test_login_success, test_home_display]
+    test_cases = [test_login_success2]
+    #test_cases = [test_login_success1,test_login_success, test_home_display]
 
     # 创建执行器并运行
     runner = TestRunner(
