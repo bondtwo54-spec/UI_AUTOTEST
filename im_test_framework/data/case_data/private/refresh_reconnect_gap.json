@@ -1,0 +1,15 @@
+{
+  "ws_url": "ws://im-websocket.ramon2025.com:1805",
+  "sender_user_id": 7456138346995606073,
+  "sender_token": "d03d8828faee41f2886c3312d1da1bfa",
+  "receiver_user_id": 5137196638885594586,
+  "receiver_token": "0a0f7e536f92412899ed8d6af52d521d",
+  "batch_count": 200,
+  "batch_interval_ms": 50,
+  "ack_wait_seconds": 90,
+  "deliver_wait_seconds": 120,
+  "content_prefix": "private_refresh_gap",
+  "content_format": "bmessage",
+  "msg_type": 1,
+  "encrypt": 0
+}

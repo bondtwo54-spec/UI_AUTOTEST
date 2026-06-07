@@ -1,0 +1,2136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="首页场景压测">
+      <stringProp name="TestPlan.comments">首页 01→28 接口顺序执行：Critical Section 全局锁保证同一时刻仅 1 个线程跑完 01→28，其余线程排队等待。</stringProp>
+      <boolProp name="TestPlan.serialize_threadgroups">true</boolProp>
+      <boolProp name="TestPlan.tearDown_on_shutdown">true</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="HOST" elementType="Argument">
+            <stringProp name="Argument.name">HOST</stringProp>
+            <stringProp name="Argument.value">api-http.ramon2025.com</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="TOKEN" elementType="Argument">
+            <stringProp name="Argument.name">TOKEN</stringProp>
+            <stringProp name="Argument.value">6e9877ce55bd437cb84d9aaaab62c857</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="DEVICE_TOKEN" elementType="Argument">
+            <stringProp name="Argument.name">DEVICE_TOKEN</stringProp>
+            <stringProp name="Argument.value">52b9f39332f1330f02931b350a5a0ba2</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="ENV" elementType="Argument">
+            <stringProp name="Argument.name">ENV</stringProp>
+            <stringProp name="Argument.value">1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="THREADS" elementType="Argument">
+            <stringProp name="Argument.name">THREADS</stringProp>
+            <stringProp name="Argument.value">1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="RAMP_UP" elementType="Argument">
+            <stringProp name="Argument.name">RAMP_UP</stringProp>
+            <stringProp name="Argument.value">0</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="LOOPS" elementType="Argument">
+            <stringProp name="Argument.name">LOOPS</stringProp>
+            <stringProp name="Argument.value">1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="SERIAL_THREADS" elementType="Argument">
+            <stringProp name="Argument.name">SERIAL_THREADS</stringProp>
+            <stringProp name="Argument.value">1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="SERIAL_WAIT_MS" elementType="Argument">
+            <stringProp name="Argument.name">SERIAL_WAIT_MS</stringProp>
+            <stringProp name="Argument.value">600000</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="RESULT_TREE_MAX" elementType="Argument">
+            <stringProp name="Argument.name">RESULT_TREE_MAX</stringProp>
+            <stringProp name="Argument.value">50000</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+        </collectionProp>
+      </elementProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+    </TestPlan>
+    <hashTree>
+      <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="断言-code=200">
+        <collectionProp name="Asserion.test_strings">
+          <stringProp name="723337899">&quot;code&quot;:200</stringProp>
+        </collectionProp>
+        <stringProp name="Assertion.custom_message"></stringProp>
+        <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+        <boolProp name="Assertion.assume_success">false</boolProp>
+        <intProp name="Assertion.test_type">2</intProp>
+      </ResponseAssertion>
+      <hashTree/>
+      <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="AES解密" enabled="true">
+        <stringProp name="scriptLanguage">groovy</stringProp>
+        <stringProp name="script">import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def raw = prev.getResponseData()
+if (raw == null || raw.length == 0) {
+    vars.put(&quot;RESPONSE_JSON&quot;, &quot;&quot;)
+    prev.setResponseData(&quot;(empty response, check X-Use-Cache=false and token)&quot;, &quot;UTF-8&quot;)
+    log.warn(&quot;response body empty, Content-Length=0&quot;)
+    return
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def jsonText = new String(cipher.doFinal(raw), &quot;UTF-8&quot;)
+vars.put(&quot;RESPONSE_JSON&quot;, jsonText)
+prev.setResponseData(jsonText, &quot;UTF-8&quot;)
+log.info(&quot;decrypt: &quot; + jsonText)</stringProp>
+        <stringProp name="parameters"></stringProp>
+        <stringProp name="filename"></stringProp>
+        <stringProp name="cacheKey">false</stringProp>
+      </JSR223PostProcessor>
+      <hashTree/>
+      <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="公共HTTP Header" enabled="true">
+        <collectionProp name="HeaderManager.headers">
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">Content-Type</stringProp>
+            <stringProp name="Header.value">application/octet-stream</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">User-Agent</stringProp>
+            <stringProp name="Header.value">okhttp/4.12.0</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">device-info</stringProp>
+            <stringProp name="Header.value">Android/HUAWEI SGT-AL10</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">device-brand</stringProp>
+            <stringProp name="Header.value">HUAWEI</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">channel-id</stringProp>
+            <stringProp name="Header.value">1</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">device-number</stringProp>
+            <stringProp name="Header.value">HUAWEI</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">token</stringProp>
+            <stringProp name="Header.value">${TOKEN}</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">app-version</stringProp>
+            <stringProp name="Header.value">2.16.0</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">X-APP-TYPE</stringProp>
+            <stringProp name="Header.value">app</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">Client-type</stringProp>
+            <stringProp name="Header.value">0</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">mch-id</stringProp>
+            <stringProp name="Header.value">10001</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">device-token</stringProp>
+            <stringProp name="Header.value">${DEVICE_TOKEN}</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">X-ENC-VERSION</stringProp>
+            <stringProp name="Header.value">2.16.0</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">brand-id</stringProp>
+            <stringProp name="Header.value">1</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">lang</stringProp>
+            <stringProp name="Header.value">cn</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">X-Use-Cache</stringProp>
+            <stringProp name="Header.value">false</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">X-TimeZone</stringProp>
+            <stringProp name="Header.value">Asia/Shanghai</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">Trace-id</stringProp>
+            <stringProp name="Header.value">${__time()}</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">req-id</stringProp>
+            <stringProp name="Header.value">req-${__UUID()}</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">Content-ETag</stringProp>
+            <stringProp name="Header.value">ZytM2w3hNUpooDjy</stringProp>
+          </elementProp>
+        </collectionProp>
+      </HeaderManager>
+      <hashTree/>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="压测线程组" enabled="true">
+        <stringProp name="ThreadGroup.num_threads">${THREADS}</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">${RAMP_UP}</stringProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="循环控制器">
+          <stringProp name="LoopController.loops">${LOOPS}</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="初始化-扩大结果树容量" enabled="true">
+          <stringProp name="scriptLanguage">groovy</stringProp>
+          <stringProp name="script">if (props.get(&quot;RESULT_TREE_INIT&quot;) == null) {
+    def max = vars.get(&quot;RESULT_TREE_MAX&quot;) ?: &quot;50000&quot;
+    System.setProperty(&quot;view.results.tree.max_size&quot;, max)
+    props.put(&quot;RESULT_TREE_INIT&quot;, &quot;true&quot;)
+}
+if (ctx.getThreadNum() == 1 &amp;&amp; ctx.getVariables().getIteration() == 1) {
+    props.keySet().toList().findAll { k -&gt; String.valueOf(k).startsWith(&quot;BARRIER|&quot;) }.each { props.remove(it) }
+    try {
+        org.apache.jmeter.control.CriticalSectionController.releaseLock(&quot;SINGLE_BIZ_SEQ_LOCK&quot;)
+    } catch (Exception ignored) {
+    }
+}</stringProp>
+          <stringProp name="parameters"></stringProp>
+          <stringProp name="filename"></stringProp>
+          <stringProp name="cacheKey">false</stringProp>
+        </JSR223PreProcessor>
+        <hashTree/>
+        <CriticalSectionController guiclass="CriticalSectionControllerGui" testclass="CriticalSectionController" testname="顺序执行-全局锁">
+          <stringProp name="CriticalSectionController.lockName">SINGLE_BIZ_SEQ_LOCK</stringProp>
+        </CriticalSectionController>
+        <hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="01-保存小程序使用记录add_applet_usage_record" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/add_applet_usage_record</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_01" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_01</stringProp>
+                  <stringProp name="Argument.value">{&quot;appid&quot;:&quot;148198861429&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-01" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="02-动态路由get_dynamic_url" enabled="false">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v3/home_page/get_dynamic_url</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_02" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_02</stringProp>
+                  <stringProp name="Argument.value">{&quot;app_id&quot;: &quot;4&quot;,&quot;sign_method&quot;: &quot;md5&quot;,&quot;sign&quot;: &quot;857EBB9A68A86E3FEBD3E45D457E5B30 &quot;,&quot;open_id&quot;: &quot;111&quot;,&quot;member_id&quot;: &quot;2222&quot;,&quot;company_id&quot;: &quot;3333&quot;,&quot;saas_mch_id&quot;: &quot;4444&quot;,&quot;req_sign&quot;: &quot;55555&quot;,&quot;lang&quot;: &quot;1&quot;,&quot;sys&quot;: &quot;6666&quot;,&quot;appid&quot;: &quot;7777&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-02" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="03-H5动态路由get_dynamic_url" enabled="false">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/h5/v2/home_page/get_dynamic_url</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_03" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_03</stringProp>
+                  <stringProp name="Argument.value">{&quot;channel_id&quot;:&quot;1&quot;,&quot;app_id&quot;:&quot;4&quot;,&quot;sign_method&quot;:&quot;md5&quot;,&quot;lang&quot;:&quot;1&quot;,&quot;sign&quot;:&quot;59AA89ABF96A9672E71F9F13C4F207F8&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-03" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="04-小程序选择列表get_applet_select_list" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/get_applet_select_list</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_04" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_04</stringProp>
+                  <stringProp name="Argument.value"></stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-04" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="05-当前用户最喜欢的模块favorite_modules" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/h5/home_page/favorite_modules</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_05" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_05</stringProp>
+                  <stringProp name="Argument.value">{&quot;lang&quot;:&quot;1&quot;,&quot;page&quot;:&quot;1&quot;,&quot;page_size&quot;:10}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-05" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="06-条件搜索小程序search_applet_list" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v2/home_page/search_applet_list</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_06" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_06</stringProp>
+                  <stringProp name="Argument.value">{&quot;page&quot;:&quot;1&quot;,&quot;page_size&quot;:&quot;100&quot;,&quot;lang&quot;:&quot;1&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-06" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="07-查询最近使用小程序query_app_usage_record" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/query_app_usage_record</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_07" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_07</stringProp>
+                  <stringProp name="Argument.value">{&quot;page&quot;:&quot;1&quot;,&quot;page_size&quot;:&quot;100&quot;,&quot;lang&quot;:&quot;1&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-07" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="08-根据模块 id 获取配置产品信息get_module_config" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/h5/home_page/get_module_config</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_08" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_08</stringProp>
+                  <stringProp name="Argument.value">{&quot;app_id&quot;:&quot;1&quot;,&quot;module_id&quot;:&quot;35&quot;,&quot;currency_type&quot;:&quot;2&quot;,&quot;nonce&quot;:&quot;123456789&quot;,&quot;brand-id&quot;:&quot;1&quot;,&quot;sign_method&quot;:&quot;md5&quot;,&quot;lang&quot;:&quot;1&quot;,&quot;page&quot;:&quot;1&quot;,&quot;page_size&quot;:&quot;1000&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-08" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="09-添加小程序授权信息applet_auth " enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v2/home_page/applet_auth</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_09" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_09</stringProp>
+                  <stringProp name="Argument.value">{&quot;appid&quot;:&quot;1&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-09" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="10-获取banner配置列表get_banner_configure_list" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/get_banner_configure_list</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_10" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_10</stringProp>
+                  <stringProp name="Argument.value">{&quot;appid&quot;:&quot;4&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-10" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="11-获取卡包开关et_card_show_switch" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/get_card_show_switch</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_11" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_11</stringProp>
+                  <stringProp name="Argument.value"></stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-11" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="12-获取客服号信息get_customer_info" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/get_customer_info</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_12" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_12</stringProp>
+                  <stringProp name="Argument.value">{&quot;lang&quot;:&quot;1&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-12" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="13-客服链接support_link" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/support_link</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_13" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_13</stringProp>
+                  <stringProp name="Argument.value">{&quot;channel_id&quot;:&quot;1&quot;,&quot;app_id&quot;:&quot;4&quot;,&quot;sign_method&quot;:&quot;md5&quot;,&quot;lang&quot;:&quot;1&quot;,&quot;sign&quot;:&quot;9F9420C13D37B42652413D7BF44AC848&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-13" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="14-获取小程序授权信息get_applet_auth_result" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/get_applet_auth_result</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_14" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_14</stringProp>
+                  <stringProp name="Argument.value">{&quot;appid&quot;:&quot;148198861429&quot;,&quot;lang&quot;:&quot;1&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-14" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="15-获取小程序签名get_sign" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/get_sign</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_15" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_15</stringProp>
+                  <stringProp name="Argument.value">{&quot;appid&quot;:&quot;272661633467707392&quot;,&quot;developer_id&quot;:&quot;111&quot;,&quot;open_id&quot;:&quot;222&quot;,&quot;sass_mch_id&quot;:&quot;222&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-15" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="16-获取某一模块下产品get_product_list" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/h5/home_page/get_product_list</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_16" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_16</stringProp>
+                  <stringProp name="Argument.value">{   &quot;lang&quot;: &quot;1&quot;,   &quot;module_id&quot;: &quot;100&quot;,   &quot;page&quot;: &quot;1&quot;,   &quot;page_size&quot;: &quot;10&quot; }</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-16" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="17-获取热门模块hot_modules" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/h5/home_page/hot_modules</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_17" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_17</stringProp>
+                  <stringProp name="Argument.value">{&quot;app_id&quot;:&quot;4&quot;,&quot;channel_id&quot;:&quot;1&quot;,&quot;currency_type&quot;:&quot;2&quot;,&quot;lang&quot;:&quot;2&quot;,&quot;module_id&quot;:&quot;1&quot;,&quot;page&quot;:&quot;1&quot;,&quot;page_size&quot;:&quot;1000&quot;,&quot;sign_method&quot;:&quot;md5&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-17" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="18-获取特殊小程序列表get_special_app_list" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/get_special_app_list</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_18" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_18</stringProp>
+                  <stringProp name="Argument.value"></stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-18" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="19-获取V2特殊小程序列表get_special_app_listV2" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/get_special_app_listV2</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_19" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_19</stringProp>
+                  <stringProp name="Argument.value">{&quot;lang&quot;:&quot;1&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-19" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="20-获取用户动态路由地址get_app_dynamic_router" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/get_app_dynamic_router</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_20" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_20</stringProp>
+                  <stringProp name="Argument.value">{&quot;app_id&quot;:&quot;4&quot;,&quot;appid&quot;:&quot;100521603891&quot;,&quot;currency_type&quot;:&quot;2&quot;,&quot;invitation_code&quot;:&quot;101014&quot;,&quot;lang&quot;:&quot;zh&quot;,&quot;open_id&quot;:&quot;bDNtOEAwNCN6QHF2M0Ardyt2ZXY=&quot;,&quot;out_put_url&quot;:&quot;https://im-h5-sharereg.gocom123.com/#/home&quot;,&quot;sass_mch_id&quot;:&quot;10001&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-20" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="21-获取相关配置config" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/config</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_21" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_21</stringProp>
+                  <stringProp name="Argument.value">{&quot;key&quot;:&quot;9c744129efcd4ff7ac3138ce06cc1277&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-21" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="22-获取首页信息列表get_home_page_data_list" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/get_home_page_data_list</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_22" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_22</stringProp>
+                  <stringProp name="Argument.value">{&quot;app_id&quot;:&quot;5&quot;,&quot;app_version&quot;:&quot;1.5.0&quot;,&quot;appid&quot;:&quot;7&quot;,&quot;lang&quot;:&quot;1&quot;,&quot;nonce&quot;:&quot;123456789&quot;,&quot;os_type&quot;:&quot;4&quot;,&quot;sign&quot;:&quot;***&quot;,&quot;sign_method&quot;:&quot;md5&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-22" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="23-获取首页公告notice" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/notice</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_23" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_23</stringProp>
+                  <stringProp name="Argument.value">{&quot;lang&quot;:&quot;1&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-23" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="24-获取首页所有模块get_module_list" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/get_module_list</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_24" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_24</stringProp>
+                  <stringProp name="Argument.value">{&quot;app_id&quot;:&quot;5&quot;,&quot;app_version&quot;:&quot;1.5.0&quot;,&quot;appid&quot;:&quot;7&quot;,&quot;lang&quot;:&quot;1&quot;,&quot;nonce&quot;:&quot;123456789&quot;,&quot;os_type&quot;:&quot;4&quot;,&quot;sign&quot;:&quot;***&quot;,&quot;sign_method&quot;:&quot;md5&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-24" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="25-获取首页配置小程序mini_program" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/mini_program</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_25" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_25</stringProp>
+                  <stringProp name="Argument.value"></stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-25" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="26-获取首页顶部数据get_front_cover_top" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/get_front_cover_top</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_26" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_26</stringProp>
+                  <stringProp name="Argument.value"></stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-26" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="27-获取首页顶部数据get_front_cover_lower" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/get_front_cover_lower</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_27" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_27</stringProp>
+                  <stringProp name="Argument.value">{&quot;lang&quot;:&quot;1&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-27" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="28-设置最喜欢的模块module_set_favorite" enabled="true">
+            <intProp name="HTTPSampler.connect_timeout">30000</intProp>
+            <intProp name="HTTPSampler.response_timeout">30000</intProp>
+            <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+            <stringProp name="HTTPSampler.port">443</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.contentEncoding">ISO-8859-1</stringProp>
+            <stringProp name="HTTPSampler.path">/api/v1/home_page/module_set_favorite</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="用户定义的变量">
+              <collectionProp name="Arguments.arguments"/>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="请求参数" enabled="true">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="JSON_28" elementType="Argument">
+                  <stringProp name="Argument.name">JSON_28</stringProp>
+                  <stringProp name="Argument.value">{&quot;app_id&quot;:&quot;4&quot;,&quot;channel_id&quot;:&quot;1&quot;,&quot;dimension_id&quot;:&quot;7&quot;,&quot;module_id&quot;:&quot;714709054832&quot;,&quot;module_type&quot;:&quot;1&quot;,&quot;unset&quot;:&quot;true&quot;}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="AES加密-28" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="script">import org.apache.jmeter.protocol.http.util.HTTPArgument
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+def samplerName = ctx.getCurrentSampler().getName()
+def m = samplerName =~ /^(\d+)-/
+def num = m.find() ? m.group(1) : &quot;00&quot;
+def paramsJson = vars.get(&quot;JSON_&quot; + num)
+if (paramsJson == null || paramsJson.trim().isEmpty()) { paramsJson = &quot;{\&quot;lang\&quot;:1}&quot; }
+def env = vars.get(&quot;ENV&quot;) ?: &quot;1&quot;
+def key, iv
+if (&quot;1&quot;.equals(String.valueOf(env))) {
+    key = &quot;u0nuxpr89c9c542nk59powhc15eszc2s&quot;.substring(10,14) + &quot;b1kg8us52c50d1d1cb90wadwl9tmzsq4&quot;.substring(14,18) + &quot;5p50mfad2dq1x12e0e0eedeqs6ug2xne&quot;.substring(18,22) + &quot;yhsytvlovy91yygqkyb6cb6ce907rpx7&quot;.substring(22,26)
+    iv = &quot;3d513m5p64e985xvpdrgf44e7ii8e1yu&quot;.substring(8,12) + &quot;96j9cc6pj5ihdb46msa973k6wb41wlbi&quot;.substring(12,16) + &quot;r56r8wd7mrcwyv8q6fa8s7bw78t1yqzn&quot;.substring(16,20) + &quot;mrqmxcyywmiipp0dux8of6df1h9r35sr&quot;.substring(20,24)
+} else {
+    key = &quot;lfbes643a92cpfhojoceq4i6egy4tlwf&quot;.substring(6,10) + &quot;bxrpxjjb854bcaw4hk6h72unwqdg6n6g&quot;.substring(10,14) + &quot;ah3yoqcfiw3nb6f9c0dua9z2wo3rxrr7&quot;.substring(14,18) + &quot;i33phkanlvs1w038js51d1j48eoaqamm&quot;.substring(18,22)
+    iv = &quot;c3eq91220y9h26v1pdwuvsltei6jrflt&quot;.substring(4,8) + &quot;v6l5jtdiabe7dusd8qud0yc9geslmg3q&quot;.substring(8,12) + &quot;vg5efatjdtvsc69bz1fqpbj06avccpus&quot;.substring(12,16) + &quot;8fypctxedt4eoetf2a85yr63up4j3ikb&quot;.substring(16,20)
+}
+def cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;)
+cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(&quot;UTF-8&quot;), &quot;AES&quot;), new IvParameterSpec(iv.getBytes(&quot;UTF-8&quot;)))
+def encrypted = cipher.doFinal(paramsJson.getBytes(&quot;UTF-8&quot;))
+def sampler = ctx.getCurrentSampler()
+sampler.setContentEncoding(&quot;ISO-8859-1&quot;)
+sampler.setPostBodyRaw(true)
+sampler.getArguments().clear()
+def arg = new HTTPArgument()
+arg.setAlwaysEncoded(false)
+arg.setValue(new String(encrypted, &quot;ISO-8859-1&quot;))
+sampler.getArguments().addArgument(arg)
+log.info(&quot;AES-&quot; + num + &quot; json=&quot; + paramsJson + &quot;, bodyLen=&quot; + encrypted.length)</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree/>
+          </hashTree>
+        </hashTree>
+      </hashTree>
+      <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="查看结果树" enabled="true">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="汇总报告" enabled="true">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="调试" enabled="false">
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="循环控制器">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree/>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

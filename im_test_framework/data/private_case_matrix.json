@@ -1,0 +1,22 @@
+[
+  {
+    "id": "private_smoke_login",
+    "tests": "tests/private/test_private_smoke.py",
+    "data_file": "data/case_data/private/smoke_login.json"
+  },
+  {
+    "id": "private_loss_ack_core",
+    "tests": "tests/private/test_private_loss.py::test_private_batch_loss_core",
+    "data_file": "data/case_data/private/loss_ack_core.json"
+  },
+  {
+    "id": "private_loss_deliver_observer",
+    "tests": "tests/private/test_private_loss.py::test_private_batch_deliver_with_observer",
+    "data_file": "data/case_data/private/loss_deliver_observer.json"
+  },
+  {
+    "id": "private_refresh_reconnect_gap",
+    "tests": "tests/private/test_private_refresh_gap.py",
+    "data_file": "data/case_data/private/refresh_reconnect_gap.json"
+  }
+]

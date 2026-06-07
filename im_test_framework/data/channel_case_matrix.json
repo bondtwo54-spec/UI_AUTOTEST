@@ -1,0 +1,17 @@
+[
+  {
+    "id": "channel_smoke_login",
+    "tests": "tests/channel/test_channel_smoke.py",
+    "data_file": "data/case_data/channel/smoke_login.json"
+  },
+  {
+    "id": "channel_loss_deliver_observer",
+    "tests": "tests/channel/test_channel_loss.py::test_channel_batch_deliver_with_observer",
+    "data_file": "data/case_data/channel/loss_deliver_observer.json"
+  },
+  {
+    "id": "channel_refresh_reconnect_gap",
+    "tests": "tests/channel/test_channel_refresh_gap.py",
+    "data_file": "data/case_data/channel/refresh_reconnect_gap.json"
+  }
+]
